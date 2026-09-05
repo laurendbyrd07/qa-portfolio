@@ -1,6 +1,56 @@
 # QA Portfolio — Lauren Byrd
 
+![CI](https://github.com/laurendbyrd07/qa-portfolio/actions/workflows/ci.yml/badge.svg)
+
 > Software QA Analyst | Manual & API Testing | Jira • Postman • TestRail • SQL | MBA | Open to Remote
+
+---
+
+## About This Repo
+
+This portfolio demonstrates my QA practice across **manual testing, API test automation, and data validation** — with a test suite that actually runs. The `main` branch is wired to **GitHub Actions CI**, so every commit executes the API test suite (pytest + Postman/Newman) and the SQL data-validation suite. **The badge above shows live CI status.**
+
+The test suites target the [JSONPlaceholder](https://jsonplaceholder.typicode.com) demo API and a demo application database, letting every assertion in this repo be verified by anyone who clones it.
+
+---
+
+## What's Inside
+
+| Path | What It Demonstrates |
+|------|----------------------|
+| [`tests/api/`](./tests/api) | Automated API testing with **pytest + requests** — smoke, CRUD, negative, contract/schema, and performance-smoke suites |
+| [`postman/`](./postman) | Runnable **Postman collection** (same coverage, executed in CI via Newman) |
+| [`sql/`](./sql) | QA data validation with **SQL** — schema, integrity queries, and executable checks via sqlite3 |
+| [`tests/data/`](./tests/data) | SQL data-integrity tests (FK orphans, duplicate detection, order-math validation) |
+| [`docs/qa-test-cases.md`](./docs/qa-test-cases.md) | Manual test cases — login flow suite in TestRail/Jira format |
+| [`docs/api-testing-examples.md`](./docs/api-testing-examples.md) | API test design with Postman request/test-script examples |
+| [`docs/sql-query-examples.md`](./docs/sql-query-examples.md) | Backend data validation queries used in release testing |
+| [`docs/bug-reports.md`](./docs/bug-reports.md) | Defect reporting in Jira format — severity/priority discipline, reproducible steps |
+| [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | CI pipeline — runs both suites on every push/PR |
+
+---
+
+## Quickstart
+
+```bash
+# API + data validation suites (pytest)
+pip install -r requirements.txt
+pytest                      # full regression
+pytest -m smoke             # quick smoke pass
+pytest --junitxml=report.xml # CI-style report
+
+# Postman suite (Newman)
+npm install -g newman
+newman run postman/qa-portfolio-api-collection.postman_collection.json
+```
+
+Or view the latest CI run on the **Actions tab** — no local setup needed.
+
+---
+
+## Exploratory Finding Worth Noting
+
+The negative suite documents a real observed behavior: the demo API accepts an **empty POST body** and returns `201` with `null` required fields instead of rejecting the request. In a production service this is a **P2 input-validation defect** (silent data corruption). The finding is captured as an automated test *and* written up in [docs/bug-reports.md](./docs/bug-reports.md) — because a defect report should reproduce itself.
 
 ---
 
@@ -9,39 +59,20 @@
 I'm a QA Analyst with hands-on experience in manual, functional, regression, UI, and API testing across web and mobile applications. My background in compliance, auditing, and operational reporting gives me a structured, detail-oriented approach to quality assurance — I find what others miss.
 
 - 🔍 **Specialties:** Manual testing, API validation, defect lifecycle management, cross-browser testing
-- 🛠 **Tools:** Jira, Postman, TestRail, Chrome DevTools, BrowserStack, SQL
+- 🛠 **Tools:** Jira, Postman, TestRail, Chrome DevTools, BrowserStack, SQL, pytest, GitHub Actions
 - 🤖 **AI Fluent:** Claude, ChatGPT, Gemini, Jasper AI, Midjourney, Stable Diffusion, Lovable, DeepSeek
 - 🎓 **Education:** MBA — Benedict College | Software QA Engineering Cert — Careerist
 - 📍 **Location:** United States — Open to Remote
 
 ---
 
-## Repositories
-
-| Repo | Description | Tools |
-|------|-------------|-------|
-| [qa-test-cases](./qa-test-cases) | Sample manual test cases for web and mobile apps | TestRail, Jira |
-| [api-testing-examples](./api-testing-examples) | API test documentation and Postman examples | Postman, JSON |
-| [sql-query-examples](./sql-query-examples) | SQL queries used in QA data validation | MySQL |
-
----
-
 ## Skills Snapshot
 
-**Testing Types**
-- Manual & Functional Testing
-- Regression & Smoke Testing
-- UI & Cross-Browser Testing
-- API Testing & Validation
+**Testing Types:** Manual & Functional • Regression & Smoke • UI & Cross-Browser • API Testing & Validation • Data Validation (SQL)
 
-**Defect Management**
-- Bug reporting in Jira with severity, priority, steps to reproduce
-- Defect lifecycle tracking from open → resolved → verified
+**Defect Management:** Jira bug reporting with severity/priority, steps to reproduce • Defect lifecycle tracking from open → resolved → verified
 
-**Tools & Platforms**
-- Jira, TestRail, Postman, Chrome DevTools, BrowserStack, Charles Proxy
-- Web, iOS, Android, macOS, Windows, Linux
-- Chrome, Safari, Firefox, Edge
+**Tools & Platforms:** Jira, TestRail, Postman, Chrome DevTools, BrowserStack, Charles Proxy • Chrome, Safari, Firefox, Edge • Web, iOS, Android, macOS, Windows, Linux
 
 ---
 
@@ -57,8 +88,13 @@ I'm a QA Analyst with hands-on experience in manual, functional, regression, UI,
 
 ---
 
+## Related Repos
+
+- [jobfit-gpt-qa-assistant](https://github.com/laurendbyrd07/jobfit-gpt-qa-assistant) — AI-powered QA job-fit analyzer comparing resumes against job descriptions (Python)
+- Profile: [github.com/laurendbyrd07](https://github.com/laurendbyrd07)
+
+---
+
 ## Contact
 
-📧 LaurenDByrd07@gmail.com
-📞 (510) 610-5035
-🔗 [LinkedIn](https://www.linkedin.com/in/lauren-byrd-bb076354)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Lauren_Byrd-blue)](https://www.linkedin.com/in/lauren-byrd-bb076354)

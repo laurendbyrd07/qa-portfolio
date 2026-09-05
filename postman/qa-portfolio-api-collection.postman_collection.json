@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "QA Portfolio - JSONPlaceholder API Tests",
+    "description": "Postman collection covering smoke, CRUD, and negative API tests against the JSONPlaceholder demo service. Runnable via: newman run postman/qa-portfolio-api-collection.postman_collection.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://jsonplaceholder.typicode.com" }
+  ],
+  "item": [
+    {
+      "name": "Smoke",
+      "item": [
+        {
+          "name": "GET /posts returns 100 posts",
+          "request": { "method": "GET", "url": "{{baseUrl}}/posts" },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Returns 100 posts\", function () { pm.expect(pm.response.json()).to.have.lengthOf(100); });",
+              "pm.test(\"Response time under 5s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });"
+            ] } }
+          ]
+        },
+        {
+          "name": "GET /users/1 has expected fields",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users/1" },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"User has id, name, email\", function () { const d = pm.response.json(); pm.expect(d).to.include.keys(\"id\",\"name\",\"email\"); });"
+            ] } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "POST /posts creates a post",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/posts",
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman regression suite\",\n  \"body\": \"Created by the QA portfolio collection\",\n  \"userId\": 7\n}" }
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Echoes the submitted data\", function () { const d = pm.response.json(); pm.expect(d.title).to.eql(\"Postman regression suite\"); });",
+              "pm.test(\"Assigns id 101\", function () { pm.expect(pm.response.json().id).to.eql(101); });"
+            ] } }
+          ]
+        },
+        {
+          "name": "PUT /posts/1 updates the post",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/posts/1",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": 1,\n  \"title\": \"PUT - title replaced\",\n  \"body\": \"Updated by Postman suite\",\n  \"userId\": 1\n}" }
+          },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Title was updated\", function () { pm.expect(pm.response.json().title).to.eql(\"PUT - title replaced\"); });"
+            ] } }
+          ]
+        },
+        {
+          "name": "DELETE /posts/1 succeeds",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/posts/1" },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });"
+            ] } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "GET /posts/999999 returns 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/posts/999999" },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });"
+            ] } }
+          ]
+        },
+        {
+          "name": "GET /nonexistent-resource returns 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/nonexistent-resource" },
+          "event": [
+            { "listen": "test", "script": { "exec": [
+              "pm.test(\"Status code is 404\", function () { pm.response.to.have.status(404); });"
+            ] } }
+          ]
+        }
+      ]
+    }
+  ]
+}
