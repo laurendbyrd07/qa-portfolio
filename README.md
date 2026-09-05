@@ -48,6 +48,18 @@ Or view the latest CI run on the **Actions tab** — no local setup needed.
 
 ---
 
+---
+
+## Professional Documentation
+
+| Document | Purpose |
+|----------|---------|
+| [`QA_STRATEGY.md`](./QA_STRATEGY.md) | Test layers, automated-vs-manual split, regression & defect approach, known limitations |
+| [`TEST_PLAN.md`](./TEST_PLAN.md) | Objectives, scope, entry/exit criteria, test matrix of implemented coverage, execution instructions |
+| [`RISK_ASSESSMENT.md`](./RISK_ASSESSMENT.md) | Risk register — each risk mapped to the tests that mitigate it |
+
+---
+
 ## Exploratory Finding Worth Noting
 
 The negative suite documents a real observed behavior: the demo API accepts an **empty POST body** and returns `201` with `null` required fields instead of rejecting the request. In a production service this is a **P2 input-validation defect** (silent data corruption). The finding is captured as an automated test *and* written up in [docs/bug-reports.md](./docs/bug-reports.md) — because a defect report should reproduce itself.
