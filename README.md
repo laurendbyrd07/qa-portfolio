@@ -72,7 +72,7 @@ I'm a QA Analyst with hands-on experience in manual, functional, regression, UI,
 
 - 🔍 **Specialties:** Manual testing, API validation, defect lifecycle management, cross-browser testing
 - 🛠 **Tools:** Jira, Postman, TestRail, Chrome DevTools, BrowserStack, SQL, pytest, GitHub Actions
-- 🤖 **AI Fluent:** Claude, ChatGPT, Gemini, Jasper AI, Midjourney, Stable Diffusion, Lovable, DeepSeek
+- 🤖 **AI-Assisted Workflows:** Claude, ChatGPT, Gemini, Lovable
 - 🎓 **Education:** MBA — Benedict College | Software QA Engineering Cert — Careerist
 - 📍 **Location:** United States — Open to Remote
 
